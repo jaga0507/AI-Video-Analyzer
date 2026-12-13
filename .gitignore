@@ -1,0 +1,16 @@
+# Week 5 private evaluation
+evaluation/week5_private_eval.json
+evaluation/private_outputs/
+
+# API credentials
+.env
+.env.*
+!.env.example
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
