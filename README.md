@@ -69,3 +69,57 @@ While EduAdvisor extracts information from academic resources to answer student 
 | W10 | System integration | Integrated video analysis pipeline | ⬜ |
 | W11 | Testing and refinement | Error analysis and system improvements | ⬜ |
 | W12 | Final evaluation and documentation | Final results, README, report and demonstration | ⬜ |
+
+## Week 5 — Model Selection and Evaluation
+
+### Objective
+
+Evaluate and select a suitable pretrained AI model for the AI Trending Video Analyzer through a controlled comparison of model capabilities, performance, operational reliability and engineering trade-offs.
+
+### Model Selection
+
+Three candidates were considered:
+
+- Gemini 3.5 Flash-Lite — provisionally selected primary model.
+- Qwen 3.8 27B through Groq — alternative hosted model.
+- Qwen2.5-VL-3B-Instruct — deferred local deployment candidate.
+
+### Evaluation Results
+
+Ten evaluation items were prepared using structured records from the VADB dataset.
+
+| Metric | Gemini | Groq |
+|---|---:|---:|
+| Baseline completion rate | 100% | 60% |
+| Completion after recovery | 100% | 100% |
+| Primary answer correctness after recovery | 100% | 100% |
+| Schema compliance after recovery | 60% | 100% |
+
+Gemini was provisionally selected based on baseline operational reliability, evidence-based reasoning and existing system integration.
+
+Groq demonstrated strong structured output compliance but encountered rate-limiting failures that required controlled recovery.
+
+### Deliverables
+
+- [Model Selection Decision Record](docs/week5_model_selection_decision_record.md)
+- [Evaluation Results](evaluation/week5_evaluation_results.csv)
+- [Evaluation Sample Selection](evaluation/week5_select_vadb_samples.py)
+- [Evaluation Preparation](evaluation/week5_prepare_eval.py)
+- [Evaluation Extension](evaluation/week5_extend_eval.py)
+- [Evaluation Runner](evaluation/week5_run_eval.py)
+- [Recovery Script](evaluation/week5_retry_failed.py)
+- [Results Consolidation Script](evaluation/week5_generate_results.py)
+
+### Responsible AI and Evaluation Limitations
+
+The evaluation measures structured evidence reasoning rather than complete multimodal video analysis. Dataset processing authorisation and applicable model-specific terms require further verification.
+
+Private evaluation inputs, raw model responses and API credentials are excluded from the public repository.
+
+### Next Steps
+
+- Resolve outstanding data processing and licensing requirements.
+- Improve structured output schema compliance.
+- Implement controlled API retry handling.
+- Evaluate hook classification, CTA detection and evidence correctness using authorised marketing videos.
+- Measure end-to-end processing latency and API costs.
