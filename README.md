@@ -58,16 +58,16 @@ While EduAdvisor extracts information from academic resources to answer student 
 | **Week** | **Focus** | **Deliverable** | **Status** |
 |---|---|---|---|
 | W1 | Project scope and problem definition | Project scope, problem evidence and initial research | ✅ |
-| W2 | Requirements and system architecture | Evaluation criteria and architecture decisions | ✅ |
-| W3 | Data sources and dataset preparation | Dataset investigation, selection and data pipeline planning | ✅ |
-| W4 | Video extraction pipeline | Video metadata, frames, audio and speech extraction | 🔄 |
-| W5 | Multimodal video analysis | Visual, speech and OCR analysis pipeline | ⬜ |
-| W6 | Marketing element detection | Hook, messaging, emotion, structure and CTA detection | ⬜ |
-| W7 | Evidence and grounding | Timestamped evidence and uncertainty handling | ⬜ |
-| W8 | Model evaluation | Accuracy evaluation using manually labelled videos | ⬜ |
-| W9 | Performance evaluation | Latency and cost evaluation | ⬜ |
-| W10 | System integration | Integrated video analysis pipeline | ⬜ |
-| W11 | Testing and refinement | Error analysis and system improvements | ⬜ |
+| W2 | Requirements and system architecture | Functional and non-functional requirements, evaluation criteria and architecture decisions | ✅ |
+| W3 | Data sources and dataset preparation | Dataset selection, prepared dataset and reproducible data pipeline | ✅ |
+| W4 | Data quality and video extraction pipeline | Data quality assessment, video metadata, shot detection, frame extraction, audio and speech extraction | ✅ |
+| W5 | Model selection and multimodal analysis | Candidate comparison, controlled model evaluation, provisional model selection and OCR integration | ✅ |
+| W6 | Marketing element detection | Hook, messaging, emotion, product visibility, structure and CTA detection | 🔄 |
+| W7 | Evidence and grounding | Timestamped evidence, timeline integration and uncertainty handling | 🔄 |
+| W8 | Model evaluation | Task-specific accuracy evaluation using manually labelled videos | ⬜ |
+| W9 | Performance evaluation | End-to-end latency, API cost and operational reliability evaluation | ⬜ |
+| W10 | System integration | Integrated video analysis pipeline and application interface | ⬜ |
+| W11 | Testing and refinement | Error analysis, output validation and system improvements | ⬜ |
 | W12 | Final evaluation and documentation | Final results, README, report and demonstration | ⬜ |
 
 ## Week 5 — Model Selection and Evaluation
