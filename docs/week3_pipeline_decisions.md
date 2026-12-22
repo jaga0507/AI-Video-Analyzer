@@ -73,3 +73,17 @@ Therefore, this Week 3 pipeline does not perform:
 The VADB dataset is used as the selected source for this pipeline. Any public redistribution of the original or prepared dataset must be in accordance with the dataset's applicable licence and access conditions. Restricted source data must not be committed to the public GitHub repository without permission.
 12. Conclusion
 The Week 3 pipeline provides a repeatable process for VADB metadata preparation. It keeps the source records, strips out the unwanted columns, validates the output and records the provenance via lineage and pipeline manifests.
+
+## Repository Consolidation Note
+
+The original data/processed/prepared_table.csv and
+data/pipeline_v1/tabular/prepared_table.csv were verified as
+identical using SHA-256 and Git object hashes.
+
+The redundant processed copy was removed. The canonical dataset
+is data/pipeline_v1/tabular/prepared_table.csv.
+
+Historical manifests and notebook outputs are retained for
+traceability. The notebook may regenerate the original processed
+copy when executed.
+
