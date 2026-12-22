@@ -1,0 +1,35 @@
+﻿{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Video Marketing Analysis Response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "answer",
+    "supporting_evidence",
+    "uncertainty",
+    "status"
+  ],
+  "properties": {
+    "answer": {
+      "type": "string"
+    },
+    "supporting_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "uncertainty": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ANSWERED",
+        "INSUFFICIENT_EVIDENCE",
+        "REFUSED",
+        "REVIEW"
+      ]
+    }
+  }
+}

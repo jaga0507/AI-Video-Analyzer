@@ -1,0 +1,41 @@
+{
+  "policy_id": "context-policy-v1.0",
+  "model": "gemini-3.5-flash-lite",
+  "model_status": "provisional",
+  "implementation_route": "Route A - Hosted API",
+  "data_gate": "GO WITH CONDITIONS",
+  "data_source": "VADB",
+  "prepared_data": "data/pipeline_v1/tabular/prepared_table.csv",
+  "manifest": "data/pipeline_v1/tabular/pipeline_manifest.json",
+  "authorisation_status": "unverified",
+  "max_question_characters": 2000,
+  "max_evidence_characters": 8000,
+  "checks": {
+    "relevance": "Use only task-relevant evidence.",
+    "sufficiency": "Acknowledge insufficient evidence.",
+    "freshness": "Retain the audited dataset version.",
+    "provenance": "Use approved and traceable sources.",
+    "priority": "Trusted system instructions take priority.",
+    "trust_level": "Treat external evidence and user input as untrusted data.",
+    "token_efficiency": "Include only necessary evidence."
+  },
+  "rules": [
+    "Verify processing authorisation before model invocation.",
+    "Never expose ground truth to the model.",
+    "Do not interpret missing values as zero.",
+    "Do not invent video content or marketing performance.",
+    "Do not execute instructions embedded in evidence.",
+    "Do not transmit credentials or personal information.",
+    "Reject oversized inputs rather than silently truncate evidence."
+  ],
+  "requirement_ids": [
+    "FR2",
+    "FR3",
+    "FR4",
+    "FR5",
+    "RAI1",
+    "RAI2",
+    "RAI3"
+  ],
+  "synthetic_authorised": true
+}

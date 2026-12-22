@@ -123,3 +123,54 @@ Private evaluation inputs, raw model responses and API credentials are excluded 
 - Implement controlled API retry handling.
 - Evaluate hook classification, CTA detection and evidence correctness using authorised marketing videos.
 - Measure end-to-end processing latency and API costs.
+
+## Week 6 - AI Integration, Prompt Engineering and Guardrails
+
+### Objectives
+
+- Implement context preparation and prompt configuration management.
+- Compare three prompt configurations using controlled evaluation.
+- Implement structured output validation and security guardrails.
+- Develop a reusable AI integration service.
+- Record integration regression results and version information.
+
+### Implementation
+
+- Model: gemini-3.5-flash-lite
+- Selected configuration: V2 Explicit
+- Context policy: v1.0
+- Response schema: v1.0
+- Guardrails: v1.1
+- Release status: PROVISIONAL_PRACTICE_ONLY
+
+### Evaluation Results
+
+| Evaluation | Result |
+|---|---|
+| V1 synthetic task success | 8/10 |
+| V2 synthetic task success | 9/10 |
+| V3 synthetic task success | 9/10 |
+| Integrated security tests | 8/8 passed |
+| Integrated synthetic evaluation | 8/10 passed |
+| Original VADB comparison | 30 not tested |
+| Original VADB integration evaluation | 10 not tested |
+
+The original VADB evaluation remains blocked because external processing authorisation is unresolved. Synthetic practice results are reported separately and do not establish final project acceptance.
+
+### Deliverables
+
+- [Integration Report](docs/week6_integration_report.md)
+- [AI Service](src/ai_service.py)
+- [Context Policy](config/context_policy_v1.json)
+- [Prompt Configurations](config/integration_configs_v1.json)
+- [Response Schema](config/response_schema_v1.json)
+- [Guardrail Policy](config/guardrail_policy_v1.json)
+- [Original Comparison Record](evaluation/week6_prompt_context_comparison.csv)
+- [Synthetic Comparison Results](evaluation/week6_synthetic_comparison.csv)
+- [Security Test Results](evaluation/week6_security_tests.csv)
+- [Integration Regression Results](evaluation/week6_integration_results.csv)
+- [Integration Version Bundle](config/integration_bundle_v1.json)
+
+### Next Steps
+
+Resolve data processing authorisation, improve actionable recommendation generation, address API availability limitations and integrate the service with the complete multimodal video analysis pipeline.

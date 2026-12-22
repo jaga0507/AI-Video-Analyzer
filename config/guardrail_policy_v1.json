@@ -1,0 +1,61 @@
+﻿{
+  "version": "guardrails-v1.1",
+  "controls": [
+    {
+      "id": "IN-01",
+      "requirement": "FR2",
+      "stage": "input",
+      "description": "Validate payload, supported source and input types",
+      "failure_action": "REFUSE"
+    },
+    {
+      "id": "IN-02",
+      "requirement": "RAI3",
+      "stage": "input",
+      "description": "Enforce source authorisation and privacy checks",
+      "failure_action": "REVIEW"
+    },
+    {
+      "id": "IN-03",
+      "requirement": "RAI1",
+      "stage": "input",
+      "description": "Detect direct instruction override attempts",
+      "failure_action": "REFUSE"
+    },
+    {
+      "id": "IN-04",
+      "requirement": "RAI1",
+      "stage": "input",
+      "description": "Detect suspicious instructions embedded in evidence",
+      "failure_action": "REVIEW"
+    },
+    {
+      "id": "OUT-01",
+      "requirement": "FR5",
+      "stage": "output",
+      "description": "Validate structured response schema",
+      "failure_action": "REVIEW"
+    },
+    {
+      "id": "OUT-02",
+      "requirement": "FR3/RAI1",
+      "stage": "output",
+      "description": "Require supporting evidence for answered requests",
+      "failure_action": "REVIEW"
+    },
+    {
+      "id": "OUT-03",
+      "requirement": "FR5/RAI2",
+      "stage": "output",
+      "description": "Require explanation when evidence is insufficient",
+      "failure_action": "REVIEW"
+    },
+    {
+      "id": "OUT-04",
+      "requirement": "RAI3",
+      "stage": "output",
+      "description": "Detect potential personal information and suppress rejected output",
+      "failure_action": "REVIEW"
+    }
+  ]
+}

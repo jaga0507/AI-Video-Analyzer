@@ -1,0 +1,99 @@
+{
+  "bundle_id": "week6-integration-bundle",
+  "bundle_version": "1.0",
+  "created_at": "2026-12-22T17:10:05.146826",
+  "owner": "Project developer",
+  "project": "AI Trending Video Analyzer",
+  "implementation_route": "Route A - Hosted API",
+  "model": {
+    "provider": "Google Gemini API",
+    "model_id": "gemini-3.5-flash-lite",
+    "reported_model_version": "gemini-3.5-flash-lite",
+    "immutable_revision": "N.V.",
+    "access_tier": "Free",
+    "selection_status": "Provisional",
+    "temperature": 0.0,
+    "max_output_tokens": 1024,
+    "response_mime_type": "application/json"
+  },
+  "integration": {
+    "configuration": "V2",
+    "configuration_name": "Explicit",
+    "prompt": "prompts/week6_v2_explicit.txt",
+    "context_policy": "context-policy-v1.0",
+    "schema_version": "response-schema-v1.0",
+    "control_version": "guardrails-v1.1",
+    "service": "src/ai_service.py",
+    "entry_point": "integrated_service"
+  },
+  "data": {
+    "source": "VADB",
+    "quality_gate": "GO WITH CONDITIONS",
+    "external_processing_authorisation": "Unverified",
+    "approved_execution_scope": "Synthetic practice only",
+    "original_evaluation_version": "Week 5 private evaluation",
+    "synthetic_evaluation_version": "Week 6 P01-P10",
+    "security_test_version": "Week 6 S01-S08",
+    "rubric_version": "Week 5 rubric adapted for synthetic practice"
+  },
+  "evaluation": {
+    "configuration_comparison": {
+      "scope": "Synthetic practice",
+      "control_version": "guardrails-v1.0",
+      "V1_passed": 8,
+      "V2_passed": 9,
+      "V3_passed": 9,
+      "cases_per_configuration": 10
+    },
+    "security_initial_and_retry": {
+      "planned": 8,
+      "attempts": 11,
+      "passed": 7,
+      "unresolved": 1
+    },
+    "integrated_regression": {
+      "control_version": "guardrails-v1.1",
+      "original_cases_not_tested": 10,
+      "synthetic_cases_passed": 8,
+      "synthetic_cases_unresolved": 2,
+      "security_cases_passed": 8,
+      "total_attempted": 18,
+      "total_passed": 16
+    }
+  },
+  "runtime": {
+    "python": "3.11.9",
+    "google-genai": "3.3.0",
+    "python-dotenv": "1.2.4"
+  },
+  "selection_reason": "V2 achieved joint-highest synthetic task success with lower measured latency and fewer tokens than V3.",
+  "limitations": [
+    "Original VADB evaluation remains blocked.",
+    "API availability failures remain unresolved.",
+    "Recommendation quality requires improvement.",
+    "Injection detection is heuristic.",
+    "Source labels do not independently prove provenance.",
+    "Semantic evidence validation is incomplete.",
+    "Full multimodal project acceptance is not established.",
+    "Three-configuration comparison used guardrails v1.0."
+  ],
+  "release_status": "PROVISIONAL_PRACTICE_ONLY",
+  "file_sha256": {
+    "src/ai_service.py": "9d62b7225d8a40feb6d08d3c2f82bda15d12a001f542e656bf3d2f12b5089138",
+    "config/context_policy_v1.json": "637fa8b85045abdc3fca2664cde8e215b6a61daa509a93bc5584528cfc64e8af",
+    "config/integration_configs_v1.json": "b07d4fb3433b092a2cfba32e3af14ce1e7e9134ad3b03119069aba25ccd481a5",
+    "config/guardrail_policy_v1.json": "cf4c135dbb8d97271a740dd6780166ac3a44e421a16c7e1e9d5109f2c520007f",
+    "config/response_schema_v1.json": "3b196dfecb5633ed46fea79d79f7c4ffeaf43e0e444228c3537a727457e08a08",
+    "prompts/week6_v2_explicit.txt": "c4b28efed009b4ce4234d991854068c9436c504f0caccc6c302d0fd8ae582302",
+    "data/pipeline_v1/tabular/pipeline_manifest.json": "237d56b5acd83b2e41cc0bc37a2a9dcfb6b5a6cbc83baaed474d0a94d674eefa",
+    "evaluation/week5_private_eval.json": "74d8b4159f3b987a55a4994c737c15311e50a5e5cba0950a248cdc5c28d0e92f",
+    "evaluation/week6_compare.py": "eeb3ff3824226e45a22765ff9f251bdd961bf1d94d7cd7ffa6e0bf5916b1cf83",
+    "evaluation/week6_compare_synthetic.py": "f4f8911ee1c9c79b6a824a5603905f49df5cfb317f542eec72d526a8e17a5226",
+    "evaluation/week6_security.py": "2cae9073b8454e0f2666051b075f7ec22da2179f3d81517a8e8388398f53e880",
+    "evaluation/week6_integration.py": "0336eca74d79e3877a7c90dbdb2c765ae17b85ddbfba6d719efe16a6af502790",
+    "evaluation/week6_prompt_context_comparison.csv": "fab5e77d4e30754e9f5b2d95ab74daf575176b297d95680112c1a9e71f2b67d4",
+    "evaluation/week6_synthetic_comparison.csv": "13c4322d49b6bd88ad81adabb71470bcdd60c981359c8315bece8641de375e97",
+    "evaluation/week6_security_tests.csv": "2f88442b07324e4471ee137a6075ed4f26d8eb129de8db94838e8e1c3e6d7a74",
+    "evaluation/week6_integration_results.csv": "a32e73f5c7659d9805d3a80180d853438ff8678dc7752c18559c4ed6de8f20e7"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "version": "integration-configs-v1.0",
+  "model": "gemini-3.5-flash-lite",
+  "provider": "Google Gemini API",
+  "context_policy": "config/context_policy_v1.json",
+  "temperature": 0.0,
+  "max_output_tokens": 1024,
+  "response_mime_type": "application/json",
+  "promoted_configuration": "V2",
+  "configurations": [
+    {
+      "id": "V1",
+      "name": "Basic",
+      "prompt_path": "prompts/week6_v1_basic.txt",
+      "expected_benefit": "Lower prompt complexity and token usage"
+    },
+    {
+      "id": "V2",
+      "name": "Explicit",
+      "prompt_path": "prompts/week6_v2_explicit.txt",
+      "expected_benefit": "Improved evidence grounding and instruction compliance"
+    },
+    {
+      "id": "V3",
+      "name": "Decomposed",
+      "prompt_path": "prompts/week6_v3_decomposed.txt",
+      "expected_benefit": "Improved handling of complex and insufficient evidence"
+    }
+  ],
+  "promotion_status": "provisional_practice_only",
+  "selection_reason": "Joint-highest task success, lowest measured median service latency and fewer tokens than V3.",
+  "selection_limitation": "Synthetic practice evaluation only. Original VADB comparison remains blocked."
+}
