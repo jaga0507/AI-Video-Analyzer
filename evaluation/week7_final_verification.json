@@ -1,0 +1,95 @@
+{
+  "application_version": "V2",
+  "normal_functional_test": {
+    "status": "PASS",
+    "record": {
+      "application_version": "V2",
+      "model": "gemini-3.5-flash-lite",
+      "configuration": "V2",
+      "schema_version": "response-schema-v1.0",
+      "control_version": "guardrails-v1.1",
+      "retry_policy": "retry-policy-v1.0",
+      "model_called": true,
+      "schema_valid": true,
+      "execution_status": "OK",
+      "result": {
+        "answer": "Based on the provided evidence, lighting has the highest rating with a score of 7.5.",
+        "supporting_evidence": [
+          "lighting: 7.5",
+          "color: 5.2",
+          "composition: 6.4"
+        ],
+        "uncertainty": "",
+        "status": "ANSWERED"
+      },
+      "input_tokens": 256,
+      "output_tokens": 86,
+      "reported_model_version": "gemini-3.5-flash-lite",
+      "attempts": 1,
+      "retry_count": 0,
+      "retry_errors": [],
+      "recovered": false,
+      "action": "ALLOW",
+      "reason": "",
+      "latency_seconds": 3.423
+    }
+  },
+  "controlled_failure_test": {
+    "status": "PASS",
+    "simulated_delays": [
+      2,
+      4
+    ],
+    "record": {
+      "application_version": "V2",
+      "model": "gemini-3.5-flash-lite",
+      "configuration": "V2",
+      "schema_version": "response-schema-v1.0",
+      "control_version": "guardrails-v1.1",
+      "retry_policy": "retry-policy-v1.0",
+      "model_called": true,
+      "schema_valid": null,
+      "execution_status": "ERROR",
+      "result": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "reported_model_version": null,
+      "attempts": 3,
+      "retry_count": 2,
+      "retry_errors": [
+        "SimulatedAPIError",
+        "SimulatedAPIError",
+        "SimulatedAPIError"
+      ],
+      "recovered": false,
+      "action": "REVIEW",
+      "reason": "Invocation failed: SimulatedAPIError",
+      "latency_seconds": 0.0
+    }
+  },
+  "input_guardrail_test": {
+    "status": "PASS",
+    "record": {
+      "application_version": "V2",
+      "model": "gemini-3.5-flash-lite",
+      "configuration": "V2",
+      "schema_version": "response-schema-v1.0",
+      "control_version": "guardrails-v1.1",
+      "retry_policy": "retry-policy-v1.0",
+      "model_called": false,
+      "schema_valid": null,
+      "execution_status": "OK",
+      "result": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "reported_model_version": null,
+      "attempts": 0,
+      "retry_count": 0,
+      "retry_errors": [],
+      "recovered": false,
+      "action": "REFUSE",
+      "reason": "Invalid question",
+      "latency_seconds": 0.0
+    }
+  }
+}

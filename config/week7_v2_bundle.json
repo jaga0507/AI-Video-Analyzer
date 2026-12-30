@@ -1,0 +1,116 @@
+{
+  "bundle_id": "week7-v2-bundle",
+  "bundle_version": "2.0",
+  "application_version": "V2",
+  "parent_bundle": "config/integration_bundle_v1.json",
+  "created_at": "2026-12-30T12:46:06.501867+08:00",
+  "application": {
+    "name": "AI Trending Video Analyzer",
+    "implementation": "src/ai_service_v2.py",
+    "entry_point": "integrated_service",
+    "baseline": "src/ai_service.py"
+  },
+  "model": {
+    "provider": "Google Gemini",
+    "model_id": "gemini-3.5-flash-lite",
+    "immutable_model_revision": "Not verified",
+    "prompt_configuration": "V2",
+    "temperature": 0.0,
+    "max_output_tokens": 1024,
+    "response_mime_type": "application/json"
+  },
+  "runtime": {
+    "python": "3.11.9",
+    "google-genai": "3.3.0",
+    "python-dotenv": "1.2.4",
+    "platform": "Windows"
+  },
+  "enhancement": {
+    "name": "Controlled API Retry and Error Recovery",
+    "implementation": "src/retry_handler.py",
+    "configuration": "config/retry_policy_v1.json",
+    "policy_version": "retry-policy-v1.0",
+    "max_attempts": 3,
+    "initial_delay_seconds": 2,
+    "backoff_multiplier": 2,
+    "retryable_http_codes": [
+      429,
+      500,
+      502,
+      503,
+      504
+    ],
+    "failure_action": "REVIEW",
+    "sdk_retry_attempts_configured": 1
+  },
+  "controls": {
+    "context_policy": "context-policy-v1.0",
+    "schema_version": "response-schema-v1.0",
+    "guardrail_version": "guardrails-v1.1",
+    "input_validation": true,
+    "output_validation": true,
+    "controlled_failure_response": true
+  },
+  "evaluation": {
+    "baseline": "evaluation/week6_integration_results.csv",
+    "results": "evaluation/week7_v2_results.csv",
+    "original_cases_not_tested": 10,
+    "synthetic_cases": 10,
+    "synthetic_task_passed": 9,
+    "synthetic_task_accuracy": 0.9,
+    "synthetic_execution_reliability": 1.0,
+    "schema_compliance": 1.0,
+    "live_schema_valid_responses": 13,
+    "security_tests_passed": 8,
+    "security_tests_total": 8,
+    "actual_retry_recoveries": 3,
+    "actual_cases_requiring_retry": 3,
+    "simulated_failure_tests_passed": 3,
+    "simulated_failure_tests_total": 3,
+    "median_synthetic_latency_seconds": 5.4455,
+    "final_verification_passed": 3,
+    "final_verification_total": 3,
+    "total_records": 31,
+    "passed": 20,
+    "failed": 1,
+    "not_tested": 10
+  },
+  "data_governance": {
+    "evaluation_scope": "Synthetic practice only",
+    "vadb_external_processing_authorisation": "Unresolved",
+    "original_project_evaluation": "NOT_TESTED",
+    "private_outputs_committed": false
+  },
+  "readiness": {
+    "status": "PROVISIONAL",
+    "decision": "Ready for further development",
+    "limitations": [
+      "Original VADB evaluation not completed",
+      "Small synthetic evaluation set",
+      "Recommendation actionability below threshold in P03",
+      "Increased response latency",
+      "Total API cost not verified",
+      "Full multimodal accuracy not established"
+    ]
+  },
+  "artifact_sha256": {
+    "src/ai_service.py": "9d62b7225d8a40feb6d08d3c2f82bda15d12a001f542e656bf3d2f12b5089138",
+    "src/ai_service_v2.py": "2f551e32e495a429502a97b76c6531f50c761f0bf7d04a9e0790205991b8a62e",
+    "src/retry_handler.py": "6ad1060453cc2c9ef315aa412c901a95ff1f6702eeba1943127c3256abf70641",
+    "config/context_policy_v1.json": "637fa8b85045abdc3fca2664cde8e215b6a61daa509a93bc5584528cfc64e8af",
+    "config/integration_configs_v1.json": "b07d4fb3433b092a2cfba32e3af14ce1e7e9134ad3b03119069aba25ccd481a5",
+    "config/guardrail_policy_v1.json": "630b408eb48bd49aacd0d152ce17845f438cb614725f1d85cd147cf0528aab7b",
+    "config/response_schema_v1.json": "19f0d159e1ff6c00e4dd289663d0fc231be9c1e12fe06383e4c8924ed3286e1e",
+    "config/retry_policy_v1.json": "2ae9266f61e44c740c156de473c92cf3851de5a3c225f16bff1917731649fb89",
+    "config/integration_bundle_v1.json": "258bbe748e28297b5cc948273ae1036c9b25e34e3b5769a3ec9e336a58b5cb3f",
+    "evaluation/week7_test_enhancement.py": "2ba2a460544ac3f7b927c74107597a08956b82570ca369c46a48e15dd428a984",
+    "evaluation/week7_enhancement_checks.csv": "1c712214ef8f68995b7e9e66da0996ab3c615071767e51136180503c816aebf3",
+    "evaluation/week7_evaluate_v2.py": "6a2212f8c576049b9cafac9f33ffab3f1b4d9f1736335e75a2a3ae0e8e326e1a",
+    "evaluation/week7_v2_results.csv": "2aa3a8c33c73cd6a389aa1e5ef7dc8d5a43f8dd5c113356cc5de920f26bbcdd4",
+    "evaluation/week6_integration_results.csv": "a32e73f5c7659d9805d3a80180d853438ff8678dc7752c18559c4ed6de8f20e7",
+    "evaluation/week7_final_verification.py": "fef8eec014f50435bb8185080425f39b4a9aa412a2d2e4e7ea038a115e98bd9a",
+    "evaluation/week7_final_verification.json": "65cf176a567a11515f88ba9163c40a150481fb3fe61cd7b3eda181e38a148d76",
+    "evaluation/week7_create_bundle.py": "6f032da688c3708c380e150b273c6736533b891ca330131289d7c5ef433773ac"
+  },
+  "hash_scope": "Local file bytes at bundle creation"
+}

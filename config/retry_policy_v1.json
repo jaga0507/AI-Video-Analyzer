@@ -1,0 +1,15 @@
+{
+  "version": "retry-policy-v1.0",
+  "enhancement": "Controlled API Retry and Error Recovery",
+  "max_attempts": 3,
+  "initial_delay_seconds": 2,
+  "backoff_multiplier": 2,
+  "retryable_http_codes": [429, 500, 502, 503, 504],
+  "retryable_exceptions": [
+    "TimeoutError",
+    "ConnectionError"
+  ],
+  "failure_action": "REVIEW",
+  "implementation": "src/retry_handler.py",
+  "status": "functionally_tested_pending_integration"
+}

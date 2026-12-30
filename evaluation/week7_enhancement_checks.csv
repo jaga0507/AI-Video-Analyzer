@@ -1,0 +1,6 @@
+test_id,test_input,expected_result,actual_result,errors,status
+T01,Normal successful request,"Success=True, Attempts=1, Delays=[]","Success=True, Attempts=1, Delays=[]",[],PASS
+T02,Temporary server error followed by success,"Success=True, Attempts=2, Delays=[2]","Success=True, Attempts=2, Delays=[2]",['SimulatedAPIError'],PASS
+T03,Permanent authentication error,"Success=False, Attempts=1, Delays=[]","Success=False, Attempts=1, Delays=[]",['SimulatedAPIError'],PASS
+T04,Persistent server errors,"Success=False, Attempts=3, Delays=[2, 4]","Success=False, Attempts=3, Delays=[2, 4]","['SimulatedAPIError', 'SimulatedAPIError', 'SimulatedAPIError']",PASS
+T05,Rate limit and timeout followed by success,"Success=True, Attempts=3, Delays=[2, 4]","Success=True, Attempts=3, Delays=[2, 4]","['SimulatedAPIError', 'TimeoutError']",PASS
