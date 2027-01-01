@@ -65,7 +65,7 @@ While EduAdvisor extracts information from academic resources to answer student 
 | W4 | Data quality and video extraction pipeline | Data quality assessment, video metadata, shot detection, frame extraction and speech transcription | ✅ |
 | W5 | Model selection and multimodal analysis | Candidate comparison, controlled model evaluation, provisional model selection and OCR integration | ✅ |
 | W6 | AI integration, prompt engineering and guardrails | Prompt comparison, structured output validation, security testing and reusable AI service | 🟡 |
-| W7 | Marketing element detection | Hook, messaging, emotion, product visibility, structure and CTA detection | 🔄 |
+| W7 | AI application enhancement (V2) | Controlled API retries, V1–V2 comparison, final verification and configuration bundle | ✅ |
 | W8 | System evaluation | V2 execution evidence, baseline comparison, failure analysis and priority improvements | ✅ |
 | W9 | Model and performance evaluation | Task-specific accuracy, latency, API cost and operational reliability | ⬜ |
 | W10 | System integration | Integrated video analysis pipeline and application interface | ⬜ |
@@ -179,6 +179,41 @@ The original VADB evaluation remains blocked because external processing authori
 ### Next Steps
 
 Resolve data processing authorisation, improve actionable recommendation generation, address API availability limitations and integrate the service with the complete multimodal video analysis pipeline.
+
+## Week 7 — AI Application Enhancement (V2)
+
+### Objective
+
+Improve the reliability of the Gemini 3.5 Flash-Lite integration by recovering from temporary API failures while preserving the existing guardrails and response validation.
+
+### Implementation
+
+V2 adds bounded retries with exponential backoff. Temporary failures can trigger up to two retries, for a maximum of three attempts. If recovery is unsuccessful, the service returns a controlled `REVIEW` response.
+
+### Evaluation Results
+
+| Evaluation | Result |
+|---|---|
+| Synthetic task accuracy | 90% (9/10) |
+| Synthetic execution reliability | 100% (10/10) |
+| Security regression tests | 8/8 passed |
+| Observed API failure recovery | 3/3 recovered |
+| Final application verification | 3/3 passed |
+| Evaluation records | 31 total, 20 passed, 1 failed and 10 not tested |
+| Configuration bundle | 17 artefacts hashed, zero missing |
+
+Readiness remains **PROVISIONAL**. The original VADB cases were not run because external processing authorisation remains unresolved. These results apply to the structured-evidence service; full multimodal video performance remains unverified.
+
+### Deliverables
+
+- [V2 Enhancement Report](docs/week7_v2_report.md)
+- [V2 AI Service](src/ai_service_v2.py)
+- [Retry Handler](src/retry_handler.py)
+- [Retry Policy](config/retry_policy_v1.json)
+- [Enhancement Checks](evaluation/week7_enhancement_checks.csv)
+- [V2 Evaluation Results](evaluation/week7_v2_results.csv)
+- [Final Verification Evidence](evaluation/week7_final_verification.json)
+- [V2 Configuration Bundle](config/week7_v2_bundle.json)
 
 ## Week 8 — System Evaluation
 
