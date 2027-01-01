@@ -66,7 +66,7 @@ While EduAdvisor extracts information from academic resources to answer student 
 | W5 | Model selection and multimodal analysis | Candidate comparison, controlled model evaluation, provisional model selection and OCR integration | ✅ |
 | W6 | AI integration, prompt engineering and guardrails | Prompt comparison, structured output validation, security testing and reusable AI service | 🟡 |
 | W7 | Marketing element detection | Hook, messaging, emotion, product visibility, structure and CTA detection | 🔄 |
-| W8 | Evidence and grounding | Timestamped evidence, timeline integration and uncertainty handling | ⬜ |
+| W8 | System evaluation | V2 execution evidence, baseline comparison, failure analysis and priority improvements | ✅ |
 | W9 | Model and performance evaluation | Task-specific accuracy, latency, API cost and operational reliability | ⬜ |
 | W10 | System integration | Integrated video analysis pipeline and application interface | ⬜ |
 | W11 | Testing and refinement | Error analysis, output validation and system improvements | ⬜ |
@@ -179,6 +179,32 @@ The original VADB evaluation remains blocked because external processing authori
 ### Next Steps
 
 Resolve data processing authorisation, improve actionable recommendation generation, address API availability limitations and integrate the service with the complete multimodal video analysis pipeline.
+
+## Week 8 — System Evaluation
+
+### Objective
+
+Evaluate the existing V2 service using permitted synthetic inputs, compare matched results with historical baselines and assess coverage of the Topic 2 requirements.
+
+### Evaluation Results
+
+| Evaluation | Result |
+|---|---|
+| Independent synthetic CTA case | 1/1 passed |
+| Security regression tests | 8/8 passed |
+| Live executions | 5/5 completed |
+| Live service latency | p50 1.308 s, p90 6.133 s |
+| Controlled failure | REVIEW after three simulated failed attempts |
+| Original VADB cases | 10 not tested |
+
+Readiness remains **PROVISIONAL**. The full-video acceptance targets require authorised evaluation cases and end-to-end runs.
+
+### Deliverables
+
+- [System Evaluation Report](docs/week8_system_evaluation_report.md)
+- [Evaluation Case Plan](evaluation/week8_case_plan.md)
+- [Evaluation Runner](evaluation/week8_run_part_a.py)
+- [Evaluation Results](evaluation/week8_evaluation_results.csv)
 
 
 
